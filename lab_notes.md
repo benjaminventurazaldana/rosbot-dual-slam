@@ -985,6 +985,8 @@ Recordings were committed with Git LFS (`*.db3`); the dataset was merged into `m
 
 ### November 26 offline map registration
 
+**Historical diagnostics below are superseded:** the unknown-as-free classification bug was corrected on December 2. See [corrected measurements and replay status](docs/dec02_resolution_experiments.md).
+
 `scripts/dual_slam_fusion_nov26.py` reads the two exported map pairs from `datasets/nov26/dual_slam_nov26_maps/` relative to the working directory, evaluates rotations/translations with a soft preference from the approximate starting separation, and writes alignment and fused-map products.
 
 ```text
@@ -1022,3 +1024,8 @@ The session ended with stopping the live-fusion process, successful transfer of 
 **Next analytical tasks without remapping the laboratory:** reproduce offline alignment from committed inputs, quantify differences between the two saved live grids, seek an independent reference for transform error if available, document reproducibility and limitations, and incorporate results into the five-page conference paper due December 6, 2026. RF B210 work belongs to Noman and Gaurav; it is not part of the current data/software record.
 
 Detailed dataset paths, runtime commands and caveats: `docs/nov26_experiment.md`.
+
+
+## December 2, 2026 — Controlled angular-resolution replay
+
+See [December 2 experimental progress](docs/dec02_resolution_experiments.md) for corrected baseline diagnostics, six prepared datasets, completed A1440 reconstruction, remaining runs, coverage definitions and limitations. No final nine-combination measurements are claimed yet.
