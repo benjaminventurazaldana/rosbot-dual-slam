@@ -6,7 +6,7 @@
 
 **Last updated:** December 2, 2026
 
-**December 2, 2026 correction:** The archived November 26 results table below contains pre-correction registration diagnostics computed with unknown map cells mistakenly classified as free. The map loader has now been fixed; the corrected locally reproduced diagnostics and ongoing LiDAR-resolution experiments are documented in [December 2 research progress](docs/dec02_resolution_experiments.md). The historical output images in `results/nov26/` have not yet been regenerated and should not be presented as corrected results.
+**December 2, 2026 correction:** The current offline registration results below incorporate the corrected unknown-cell classification. Earlier committed images and diagnostics remain historical; see [December 2 research progress](docs/dec02_resolution_experiments.md).
 
 ## Current status
 
@@ -36,16 +36,16 @@ The **November 26, 2026 experiment is the final planned physical data-collection
 
 The combined recording lasted approximately **12 minutes 12 seconds**, with **81,152 messages across 12 topics**, approximately **459.6 MiB**. Exported Robot A and B grids measure **208 × 161** and **206 × 171** cells respectively, both **0.05 m/cell**.
 
-## November 26 results
+## November 26 results — corrected offline diagnostics and historical live test
 
 | Measurement | Recorded outcome |
 |---|---:|
 | Estimated registration rotation, Robot B → Robot A | **−2.50°** |
 | Estimated registration translation, B → A | **(0.000, +0.700) m** |
-| Obstacle proximity (algorithm diagnostic) | **0.8262** |
-| Occupied/free conflict ratio (algorithm diagnostic) | **0.0418** |
-| Known overlapping map cells | **32,814** |
-| Registration objective score (algorithm diagnostic) | **1.8383** |
+| Obstacle proximity (algorithm diagnostic) | **0.8924** |
+| Occupied/free conflict ratio (algorithm diagnostic) | **0.0147** |
+| Known overlapping map cells | **19,395** |
+| Registration objective score (algorithm diagnostic) | **2.0114** |
 | Live fused grid dimensions / resolution | **480 × 480 / 0.05 m/cell** |
 | Fusion publication interval | **approximately 5 seconds** |
 | Known cells before → after a controlled Robot A turn | **21,278 → 22,344** |
@@ -77,7 +77,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe .\scripts\dual_slam_fusion_nov26.py
 ```
 
-It reads from `datasets/nov26/dual_slam_nov26_maps/` and writes generated `dual_slam_nov26_*` outputs to the repository root. Compare those generated files against the **committed reference artifacts** under `results/nov26/`; do not overwrite source data.
+It reads from `datasets/nov26/dual_slam_nov26_maps/` and writes generated `dual_slam_nov26_*` outputs to the repository root. The committed offline artifacts under `results/nov26/` predate the classification correction; do not treat them as corrected results or overwrite source data.
 
 To retrieve large ROS bags on a machine with Git LFS:
 
@@ -89,6 +89,8 @@ git lfs pull
 Read [the experiment guide](docs/nov26_experiment.md) for complete source-data descriptions, test commands, interpretation and limitations. ROS 2 bag inspection needs a configured ROS 2 environment; ordinary Windows PowerShell alone is insufficient.
 
 ## Remaining offline research and publication tasks
+
+See [December 2 resolution experiment status](docs/dec02_resolution_experiments.md) for the six replay configurations, provisional coverage results, and unfinished comparison table. The intended USRP B210 architecture transmits adapted follower scans to the leader; the demonstrated map-level fusion is an intermediate prototype, not verified end-to-end RF scan integration.
 
 1. Reproduce the offline registration using the archived November 26 maps and document software versions and outputs.
 2. Quantify cellwise differences between `results/nov26/live_fused_map.pgm` and `results/nov26/live_fused_map_after_movement.pgm`.
