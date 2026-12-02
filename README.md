@@ -4,7 +4,9 @@
 
 **Research title:** Cooperative Multi-Robot Mapping: A Dual-SLAM Approach via Wireless Edge Computing
 
-**Last updated:** November 26, 2026
+**Last updated:** December 2, 2026
+
+**December 2, 2026 correction:** The archived November 26 results table below contains pre-correction registration diagnostics computed with unknown map cells mistakenly classified as free. The map loader has now been fixed; the corrected locally reproduced diagnostics and ongoing LiDAR-resolution experiments are documented in [December 2 research progress](docs/dec02_resolution_experiments.md). The historical output images in `results/nov26/` have not yet been regenerated and should not be presented as corrected results.
 
 ## Current status
 
