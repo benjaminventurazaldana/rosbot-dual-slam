@@ -56,7 +56,8 @@ def load_map(name):
     image = np.flipud(image)
 
     grid = np.full(image.shape, -1, np.int16)
-    grid[image >= 205] = 0
+    # ROS trinary PGM: 205 is unknown, not free.
+    grid[image >= 250] = 0
     grid[image <= 100] = 100
 
     return {
