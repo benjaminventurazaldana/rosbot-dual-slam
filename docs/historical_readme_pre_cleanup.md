@@ -1,5 +1,7 @@
 # Historical README archive (through November 18, 2026)
 
+**Archive notice (December 2):** This file preserves historical claims and commands. November 26 offline diagnostics in this archive predate the unknown-cell classification correction; use [current corrected results](dec02_resolution_experiments.md) instead.
+
 > This is an archival copy of the README before the November 26 cleanup. It contains historical status statements, old commands, pending lists, and earlier fusion transform estimates that **must not be treated as the current project status**. For current verified work, use [`../README.md`](../README.md) and [`nov26_experiment.md`](nov26_experiment.md).
 
 ---
