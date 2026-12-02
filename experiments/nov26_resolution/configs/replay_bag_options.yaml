@@ -1,0 +1,9 @@
+output_bags:
+  - uri: experiments/nov26_resolution/bags/baseline_inputs
+    storage_id: sqlite3
+    topics:
+      - /robot_a/scan_fixed
+      - /robot_b/scan_fixed
+      - /robot_a/odom_combined
+      - /robot_b/odom_combined
+      - /tf_static

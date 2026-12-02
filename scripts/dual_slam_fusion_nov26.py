@@ -83,8 +83,12 @@ def rasterize(data):
     wx = data["origin"][0] + c*x - s*y
     wy = data["origin"][1] + s*x + c*y
 
-    px = np.rint(wx / SCALE + CENTER).astype(int)
-    py = np.rint(CENTER - wy / SCALE).astype(int)
+    # Assign cell centers to half-open grid intervals.
+    # Avoid rounding ties that collapse adjacent grid rows.
+    px = np.floor(wx / SCALE + CENTER + 1e-9).astype(int)
+    py = SIZE - 1 - np.floor(
+        wy / SCALE + CENTER + 1e-9
+    ).astype(int)
 
     valid = (
         (px >= 0) & (px < SIZE) &
@@ -507,4 +511,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

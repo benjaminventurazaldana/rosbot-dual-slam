@@ -1,0 +1,5 @@
+Width: 232
+Height: 184
+Cells: 42688
+Area_m2: 106.72000000000003
+Raster_bounds: 191,104,423,288
