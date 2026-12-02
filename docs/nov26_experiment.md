@@ -42,6 +42,8 @@ If already cloned, run `git lfs pull` from the repo root. The `*.db3` files are 
 
 ## 3. November 26 registration and offline fusion
 
+**December 2 correction:** The archived offline figures were generated before the unknown-cell classification bug was fixed. The corrected locally reproduced registration diagnostics are listed below; the original figures remain historical. See [December 2 progress](dec02_resolution_experiments.md).
+
 Source: `scripts/dual_slam_fusion_nov26.py`
 
 Input: the archived map pairs in `datasets/nov26/dual_slam_nov26_maps/`. The script loads PGM+YAML metadata, rasterizes the maps into a common **480 × 480** canvas, searches B→A rotation/translation candidates, refines the best score using obstacle proximity/overlap/conflict diagnostics, performs limited raster cleanup, and fuses free/occupied/unknown classifications conservatively. Conflicting occupied/free cells remain unknown.
@@ -58,18 +60,18 @@ cd C:\Users\HP\Documents\rosbot-dual-slam
 .\.venv\Scripts\python.exe .\scripts\dual_slam_fusion_nov26.py
 ```
 
-If a virtual environment has not been created yet, first run `py -m venv .venv`. These commands write `dual_slam_nov26_*` files to the repo root. They do not modify the archived input maps. Compare with the committed `results/nov26/` outputs instead of blindly overwriting experimental records.
+If a virtual environment has not been created yet, first run `py -m venv .venv`. These commands write `dual_slam_nov26_*` files to the repo root. They do not modify the archived input maps. The committed `results/nov26/` offline outputs predate the correction; retain them as historical records.
 
-### Observed results
+### Corrected offline results (December 2 reproduction)
 
 | Metric | November 26 result |
 |---|---:|
 | Estimated B→A rotation | −2.50° |
 | Estimated translation | (0.000, +0.700) m |
-| Obstacle proximity metric | 0.8262 |
-| Conflict ratio metric | 0.0418 (4.18%) |
-| Known overlap | 32,814 cells |
-| Registration objective score | 1.8383 |
+| Obstacle proximity metric | 0.8924 |
+| Conflict ratio metric | 0.0147 (1.47%) |
+| Known overlap | 19,395 cells |
+| Registration objective score | 2.0114 |
 
 Files:
 
@@ -93,7 +95,7 @@ alignment_tx = 0.000 meters
 alignment_ty = +0.700 meters
 ```
 
-The source code header still warns about an earlier experimental alignment; the numerical values above were updated from the November 26 offline registration. The *numerical* transform remains **unvalidated against independent ground truth** and should not be carried into a newly restarted SLAM session without re-registration.
+The fixed parameters were estimated from the November 26 offline registration. The *numerical* transform remains **unvalidated against independent ground truth** and should not be carried into a newly restarted SLAM session without re-registration.
 
 ### Historical November 26 live launch (not necessary to rerun for archived evaluation)
 
