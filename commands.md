@@ -11,7 +11,9 @@ This document contains verified commands for Robot A and Robot B, general ROS 2 
 
 ---
 
-## November 26 — Final archived experiment: current reference
+## November 26 — Final archived experiment: historical physical-run reference
+
+For the current offline replay workflow and corrected measurements, see [December 2 progress](docs/dec02_resolution_experiments.md). Historical robot commands are not needed for offline replay.
 
 **The material below this section includes historical workflows and older topic names.** For November 26 results and exact artifacts, see [docs/nov26_experiment.md](docs/nov26_experiment.md). The final planned data collection was completed and both robots were shut down; no additional mapping is currently planned. These startup procedures are recorded for reproducibility, **not** a request to restart the experiment.
 
@@ -872,7 +874,7 @@ Do not commit credentials, personal access tokens, SSH private keys, or other se
 **Historical stopping point (November 11):** Both standalone robot configurations were complete, reboot-tested, and backed up. See the November 18 workflow below for the subsequent simultaneous mapping and offline fusion milestone.
 ---
 
-## November 18, 2026 — Verified dual-SLAM workflow (most recent)
+## November 18, 2026 — Historical verified dual-SLAM workflow
 
 **Use current namespaced topics.** Earlier commands elsewhere in this document may use historical `/map` or legacy TF references. November 18 verified Robot A as `/robot_a/map`, Robot B as `/robot_b/map`. Do not use old November 16 hard-coded alignment numbers for the new mapping session.
 
