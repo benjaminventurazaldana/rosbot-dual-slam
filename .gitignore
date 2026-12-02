@@ -179,3 +179,15 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Locally generated resolution experiments; publish reviewed results explicitly.
+/experiments/nov26_resolution/bags/
+/experiments/nov26_resolution/results/replay_logs/
+*.db3-wal
+*.db3-shm
+*.py.backup
+/scripts/dual_slam_fusion_nov26_backup.py
+/dual_slam_nov26_alignment.png
+/dual_slam_nov26_fused_preview.png
+/dual_slam_nov26_fused_map.pgm
+/dual_slam_nov26_fused_map.yaml
