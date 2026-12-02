@@ -10,6 +10,17 @@
 
 ## Current status
 
+**December 2 resolution evaluation:** All six offline SLAM reconstructions and nine corrected map-level Multi-SLAM comparisons have completed on the local workstation. Initial visual validation confirmed removal of the A720 rasterization artifact and improved B720 alignment. [Detailed experimental results and limitations](docs/dec02_resolution_experiments.md).
+
+| Leader / follower samples | Observed union coverage | Additional follower area |
+|---|---:|---:|
+|1440 / 1440|51.6492%|2.6300 m²|
+|1440 / 720|50.5974%|1.5075 m²|
+|1440 / 360|49.6861%|0.5350 m²|
+
+These comparisons use a common 106.72 m² data-derived rectangle, not surveyed laboratory area. With the leader fixed at full resolution, a 75% follower sample reduction retained approximately 96.2% of baseline observed-union coverage. This is not an RF throughput or map accuracy measurement. Newly generated local scripts, maps and figures are pending synchronization.
+
+
 The **November 26, 2026 experiment is the final planned physical data-collection session** for the present study. Two WheelTec robots operated **independent ROS 2 Humble / SLAM Toolbox pipelines** and were manually teleoperated through overlapping lab areas. Individual LiDAR recordings, a combined ROS 2 bag, separate occupancy maps, offline fusion outputs, and before/after live-fusion maps are archived in this repository.
 
 **Implemented and observed:** independent SLAM, cross-robot ROS 2 LiDAR/map topic access over the lab Wi-Fi, offline occupancy-grid registration/fusion, and a live fused-map **preview** that updated following a controlled Robot A turn.
@@ -77,7 +88,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe .\scripts\dual_slam_fusion_nov26.py
 ```
 
-It reads from `datasets/nov26/dual_slam_nov26_maps/` and writes generated `dual_slam_nov26_*` outputs to the repository root. The committed offline artifacts under `results/nov26/` predate the classification correction; do not treat them as corrected results or overwrite source data.
+It reads from `datasets/nov26/dual_slam_nov26_maps/` and writes generated `dual_slam_nov26_*` outputs to the repository root. The committed offline artifacts under `results/nov26/` predate the classification and rasterization corrections; do not treat them as corrected results or overwrite source data.
 
 To retrieve large ROS bags on a machine with Git LFS:
 
@@ -90,10 +101,10 @@ Read [the experiment guide](docs/nov26_experiment.md) for complete source-data d
 
 ## Remaining offline research and publication tasks
 
-See [December 2 resolution experiment status](docs/dec02_resolution_experiments.md) for the six replay configurations, provisional coverage results, and unfinished comparison table. The intended USRP B210 architecture transmits adapted follower scans to the leader; the demonstrated map-level fusion is an intermediate prototype, not verified end-to-end RF scan integration.
+See [December 2 resolution experiment status](docs/dec02_resolution_experiments.md) for the six completed reconstructions, corrected nine-combination results, and outstanding validation. The intended USRP B210 architecture transmits adapted follower scans to the leader; the demonstrated map-level fusion is an intermediate prototype, not verified end-to-end RF scan integration.
 
-1. Reproduce the offline registration using the archived November 26 maps and document software versions and outputs.
-2. Quantify cellwise differences between `results/nov26/live_fused_map.pgm` and `results/nov26/live_fused_map_after_movement.pgm`.
+1. Synchronize the completed December 2 scripts, maps, CSV results and figures; preserve the archived pre-correction outputs separately.
+2. Develop and test recorded-data leader-side incremental map accumulation. Controlled split-area exploration and actual RF-received LiDAR integration remain outstanding. The trajectory analysis indicates substantial overlap and partially distinct paths, not a controlled split-area experiment.
 3. Evaluate the B→A map transform against an **independent reference, if available**; otherwise explicitly report that ground-truth accuracy is unavailable.
 4. Explain disconnected TF trees, fixed alignment, input freshness and synchronization limitations, and why the fused map is not navigation-ready.
 5. Include methodology, figures, measurements, limitations and appropriately bounded conclusions in the planned five-page conference paper due **December 6, 2026**.
