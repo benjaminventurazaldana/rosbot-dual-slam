@@ -191,3 +191,21 @@ cython_debug/
 /dual_slam_nov26_fused_preview.png
 /dual_slam_nov26_fused_map.pgm
 /dual_slam_nov26_fused_map.yaml
+
+# December 2 generated and intermediate files
+experiments/dec02_resolution/bags/
+experiments/dec02_resolution/results/replay_logs/
+experiments/dec02_resolution/maps/*_final.png
+experiments/dec02_resolution/scripts/analyze_multi_slam.py
+experiments/dec02_resolution/scripts/build_experiment_bags.py
+experiments/dec02_resolution/scripts/reconstruct_odometry_tf.py
+
+# Preliminary registration tests
+results/dec02/negative_*.png
+results/dec02/positive_*.png
+results/dec02/no_translation*.png
+
+# Historical intermediate files
+experiments/nov26_resolution/maps/robot_a_baseline_replay.*
+experiments/nov26_resolution/results/coverage/
+*.pre_raster_fix

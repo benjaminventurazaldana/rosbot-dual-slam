@@ -116,3 +116,45 @@ See [December 2 resolution experiment status](docs/dec02_resolution_experiments.
 The November 26 raw datasets and maps were merged through **PR #2**; the offline/live fusion scripts and saved results through **PR #3**; the initial documentation update through **PR #4**. Prior November 13 and November 18 experiments are preserved in [lab_notes.md](lab_notes.md) and the [historical README archive](docs/historical_readme_pre_cleanup.md). Those records include **older** map dimensions, topic names, transform estimates and incomplete milestone lists. **They are not the current November 26 experiment status.**
 
 **Repository:** https://github.com/benjaminventurazaldana/rosbot-dual-slam
+
+## December 2, 2026 - Reduced-Overlap Experiment
+
+A second cooperative mapping experiment was conducted with
+the robots starting at separate laboratory entrances,
+approximately 4.3434 meters apart.
+
+### Completed Work
+
+- New combined ROS 2 dataset containing 60,061 messages.
+- Six independent SLAM reconstructions at 1440, 720,
+  and 360 LiDAR samples per revolution.
+- Five map registration transformations.
+- Nine Multi-SLAM angular-resolution comparisons.
+- Five updated research figures.
+- Reproducible processing and analysis scripts.
+
+### Key Findings
+
+- Full-resolution combined observed coverage: 58.89%.
+- Additional area contributed by Robot B: 7.92 m2.
+- November 26 additional area from Robot B: 2.63 m2.
+- Approximately threefold increase in unique follower coverage.
+- A 75% reduction in follower LiDAR samples retained
+  92.84% of baseline combined observed coverage.
+
+The experiments use different evaluation regions and
+exploration trajectories. Coverage is not a measure of
+absolute mapping accuracy. RF transmission measurements
+and end-to-end RF integration remain pending.
+
+### December 2 Resources
+
+- [Experiment documentation](experiments/dec02_resolution/README.md)
+- [Original dataset](datasets/dec02/)
+- [Reconstructed maps](experiments/dec02_resolution/maps/)
+- [Registration transformations](experiments/dec02_resolution/results/registration/)
+- [Quantitative results](experiments/dec02_resolution/results/coverage_corrected/)
+- [Research figures](experiments/dec02_resolution/results/paper_figures/)
+- [Experiment scripts](experiments/dec02_resolution/scripts/)
+
+The November 26 experiments remain preserved for comparison.
