@@ -27,7 +27,7 @@ The **November 26, 2026 experiment** is the earlier recording; a second analyzed
 
 **Implemented and observed:** independent SLAM, cross-robot ROS 2 LiDAR/map topic access over the lab Wi-Fi, offline occupancy-grid registration/fusion, and a live fused-map **preview** that updated following a controlled Robot A turn.
 
-**Not yet validated:** independent ground-truth map alignment accuracy, online registration/refinement, connected inter-robot TF trees, synchronized/fresh input handling, autonomous exploration, or navigation suitability. **This is an experimental live occupancy-grid fusion prototype, not a shared joint-SLAM estimator or navigation-ready map.** These limits must be reported accurately in research outputs.
+**Not yet validated:** independent ground-truth map alignment accuracy, online registration/refinement, connected inter-robot TF trees, runtime validation of the newly added freshness guards, autonomous exploration, or navigation suitability. **This is an experimental live occupancy-grid fusion prototype, not a shared joint-SLAM estimator or navigation-ready map.** These limits must be reported accurately in research outputs.
 
 ### Final November 26 datasets and deliverables
 
@@ -111,7 +111,7 @@ See [December 2 resolution experiment status](docs/dec02_resolution_experiments.
 4. Explain disconnected TF trees, fixed alignment, input freshness and synchronization limitations, and why the fused map is not navigation-ready.
 5. Include methodology, figures, measurements, limitations and appropriately bounded conclusions in the planned five-page conference paper due **December 6, 2026**.
 
-**No additional physical mapping or recording session is required for the completed offline comparisons.** RF B210 communication work is separately handled by Noman and Gaurav.
+**No additional physical mapping or recording session is required for the completed offline comparisons.** The live preview now has configurable receipt-age and header-skew guards (not hardware-tested). RF B210 communication work is separately handled by Noman and Gaurav.
 
 ## Provenance and historical records
 
