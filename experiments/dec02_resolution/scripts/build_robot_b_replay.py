@@ -142,7 +142,7 @@ for timestamp, priority, topic_name, raw_data in events:
 
 del writer
 
-print("\nROBOT A REPLAY BAG CREATED")
+print("\nROBOT B REPLAY BAG CREATED")
 print(f"Output: {OUTPUT}")
 print(f"Total messages: {len(events):,}")
 print(f"First playback timestamp: {events[0][0]}")
