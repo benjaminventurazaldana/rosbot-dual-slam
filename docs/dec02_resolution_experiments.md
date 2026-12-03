@@ -1,9 +1,11 @@
-# December 2, 2026 — Offline Multi-SLAM resolution experiments
+# November 26 dataset — offline Multi-SLAM resolution experiments completed December 2, 2026
 
 **Project:** Cooperative Multi-Robot Mapping: A Dual-SLAM Approach via Wireless Edge Computing  
 **Lab:** TWIST Lab, University of Texas at Arlington  
 **Research lead:** Dr. Debashri Roy  
 **Status:** All six offline reconstructions and nine corrected map-level comparisons completed December 2. Initial visual validation completed; RF integration and controlled split-area exploration remain outstanding.
+
+This report concerns the November 26 recording processed on December 2, not the new December 2 Run 05 recording. See [Run 05](../experiments/dec02_resolution/README.md) for the latter.
 
 ## Architecture and responsibility boundaries
 
@@ -37,16 +39,16 @@ The original recording contains arrival-time offsets relative to sensor headers.
 
 Separate offline replay bags are created using measurement-header timestamps, original static transforms, and odometry-derived `/tf` messages. The raw November 26 bag is not modified.
 
-All six local replay datasets were created in `experiments/nov26_resolution/bags/`. These locally created files are **not necessarily committed to GitHub**; they can be large. Local scripts currently used include:
+All six local replay datasets were created in `experiments/nov26_resolution/bags/`. Generated replay bags are intentionally excluded from Git; the reconstruction scripts and final results are archived. Local scripts currently used include:
 
 - `experiments/nov26_resolution/scripts/build_robot_a_replay.py`
 - `experiments/nov26_resolution/scripts/build_robot_b_replay.py`
 - `experiments/nov26_resolution/scripts/downsample_robot_a.py`
 - `experiments/nov26_resolution/scripts/downsample_robot_b.py`
 - `experiments/nov26_resolution/scripts/run_remaining_maps.py`
-- `experiments/nov26_resolution/scripts/analyze_multi_slam.py`
+- `experiments/nov26_resolution/scripts/analyze_multi_slam_corrected.py`
 
-**Note:** The list documents scripts reported on the local workstation; it does **not** imply that those scripts were uploaded in this commit.
+Use the corrected analysis, not preliminary coverage outputs.
 
 ## Verified offline fusion baseline (corrected occupancy classification)
 
@@ -79,7 +81,7 @@ For the provisional common rectangular evaluation area used in the corrected bas
 
 The rectangle is **not** an independently surveyed laboratory floor plan. These measurements quantify occupancy-grid observability relative to that specific evaluation region, not percentage of true room area. Unknown cells do not automatically imply physical LiDAR occlusion. Union-of-observations coverage and known coverage of the conservative fused output are different metrics.
 
-## December 2 controlled reconstruction — completed
+## November 26 dataset reconstruction — completed December 2
 
 All six timestamp-corrected / angular-downsampled datasets and all six final PGM/YAML maps were generated locally. The 1440-sample Robot A replay used 0.25x playback and the other runs used 0.5x; this difference is a potential confound, and not every scan is necessarily accepted by SLAM Toolbox. Original source recordings remain unchanged.
 
@@ -130,7 +132,7 @@ With A fixed at 1440, reducing B to 360 samples retains about 96.2% of baseline 
 
 The archived bag contains 5045 A and 11106 B odometry messages, plus 459 A and 1119 B map-to-odometry transforms. Approximate aligned trajectory plots show substantial overlap and partially distinct paths, not a controlled split-area exploration experiment. The exploratory plot matched bag-arrival odometry times to nearest TF header times within 2 s; precise synchronization and ground truth were not verified. Do not claim simultaneous divide-and-conquer exploration. A recorded-data incremental leader-side map accumulation test is proposed, not completed. Actual B210-received scan integration, controlled complementary exploration, physical occlusion analysis, and RF measurements remain open.
 
-## Local artifacts awaiting synchronization
+## Archived analysis artifacts
 
 - `experiments/nov26_resolution/scripts/analyze_multi_slam_corrected.py`
 - `experiments/nov26_resolution/scripts/generate_paper_figures.py`
@@ -139,7 +141,7 @@ The archived bag contains 5045 A and 11106 B odometry messages, plus 459 A and 1
 - `experiments/nov26_resolution/results/paper_figures/` (five PNG/PDF pairs)
 - `experiments/nov26_resolution/results/trajectories/`
 
-The local workstation generated these artifacts successfully; this documentation update alone does not upload them.
+These artifacts have been synchronized to the repository. Generated replay bags remain local and reproducible.
 
 ## Method for resolution comparisons
 
@@ -155,5 +157,5 @@ U         = 1 - C_union
 
 Where `K_A` and `K_B` are known (free or occupied) occupancy cells in a common reference grid and `E` is a fixed evaluation region. If the fusion marks conflicting observed cells unknown, separately report `C_fused`.
 
-**Remaining validation:** independent map accuracy, exact timestamp synchronization, repeatability at matched replay rates, and verified RF measurements. Earlier November 26 offline diagnostics and figures must not be confused with the reconstructed December 2 results. The original baseline numbers above reflect the earlier classification-only correction and have not been recomputed with the newer raster convention.
+**Remaining validation:** independent map accuracy, exact timestamp synchronization, repeatability at matched replay rates, and verified RF measurements. Earlier November 26 offline diagnostics and figures must not be confused with the November 26 replay results. The original baseline numbers above reflect the earlier classification-only correction and have not been recomputed with the newer raster convention.
 
