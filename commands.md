@@ -3,7 +3,7 @@
 
 **Project:** Cooperative Multi-Robot Mapping: A Dual-SLAM Approach via Wireless Edge Computing  
 **Lab:** UTA TWIST Lab — Dr. Debashri Roy  
-**Last Updated:** November 26, 2026
+**Last Updated:** December 2, 2026
 
 This document contains verified commands for Robot A and Robot B, general ROS 2 utilities, troubleshooting instructions, and legacy commands from earlier lab sessions.
 
@@ -11,11 +11,11 @@ This document contains verified commands for Robot A and Robot B, general ROS 2 
 
 ---
 
-## November 26 — Final archived experiment: historical physical-run reference
+## November 26 — Archived experiment: historical physical-run reference
 
-For the current offline replay workflow and corrected measurements, see [December 2 progress](docs/dec02_resolution_experiments.md). Historical robot commands are not needed for offline replay.
+For current replay commands see [December 2 Run 05](experiments/dec02_resolution/README.md), [November 26 resolution analysis](docs/dec02_resolution_experiments.md), and [RF handoff](docs/rf_data_handoff.md). Historical robot commands are not needed for offline replay.
 
-**The material below this section includes historical workflows and older topic names.** For November 26 results and exact artifacts, see [docs/nov26_experiment.md](docs/nov26_experiment.md). The final planned data collection was completed and both robots were shut down; no additional mapping is currently planned. These startup procedures are recorded for reproducibility, **not** a request to restart the experiment.
+**The material below this section includes historical workflows and older topic names.** For November 26 results and exact artifacts, see [docs/nov26_experiment.md](docs/nov26_experiment.md). The November 26 session ended; a separate December 2 Run 05 session was subsequently recorded. Both robots are now powered down. These startup procedures are recorded for reproducibility, **not** a request to restart the experiment.
 
 ### Robot A — Tab 1: unified SLAM launch (historical run)
 
