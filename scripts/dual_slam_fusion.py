@@ -96,8 +96,8 @@ def rasterize(data):
     wx = data["origin"][0] + c*x - s*y
     wy = data["origin"][1] + s*x + c*y
 
-    px = np.rint(wx / SCALE + CENTER).astype(int)
-    py = np.rint(CENTER - wy / SCALE).astype(int)
+    px = np.floor(wx / SCALE + CENTER + 1e-9).astype(int)
+    py = SIZE - 1 - np.floor(wy / SCALE + CENTER + 1e-9).astype(int)
 
     valid = (
         (px >= 0) & (px < SIZE) &
@@ -353,9 +353,6 @@ def save_ros_map(grid):
     image = np.full(grid.shape, 205, np.uint8)
     image[grid == 0] = 254
     image[grid == 100] = 0
-
-    # Convert world-up grid back to image-down coordinates.
-    image = np.flipud(image)
 
     if not cv2.imwrite(path + ".pgm", image):
         raise RuntimeError("Failed to save fused PGM")
