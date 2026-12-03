@@ -1,9 +1,9 @@
-# November 26, 2026 — Final Planned Dual-SLAM Experiment
+# November 26, 2026 — Archived Dual-SLAM Experiment
 
 Project: **Cooperative Multi-Robot Mapping: A Dual-SLAM Approach via Wireless Edge Computing**  
 Institution: University of Texas at Arlington, TWIST Lab  
 Research advisor: Dr. Debashri Roy  
-Data collection status: **complete for the currently planned experiment**. This document describes the archived session and reproducible software analysis; it does not request any new robot traversal.
+Data collection status: **complete for the November 26 session**. A later separate-entrance experiment is documented in [Run 05](../experiments/dec02_resolution/README.md). This document describes the archived session and reproducible software analysis; it does not request any new robot traversal.
 
 ## 1. Scope and architecture
 
@@ -164,4 +164,6 @@ ros2 run nav2_map_server map_saver_cli \
 - [ ] Review source map freshness/TF limitations for publication-quality claims
 - [ ] Report reproducibility, metrics, limitations and figures in the five-page conference paper (December 6, 2026)
 
-**Versioning:** November 26 dataset was merged through PR #2; live/offline fusion code and maps through PR #3 (merge commit `a20533b`). The historical November 18 maps, scripts and diagnostics remain in the repository and should not be mixed with this final dataset.
+**Versioning:** November 26 dataset was merged through PR #2; live/offline fusion code and maps through PR #3 (merge commit `a20533b`). The historical November 18 maps, scripts and diagnostics remain in the repository and should not be mixed with this November 26 dataset.
+
+**Export correction:** Current offline code writes image-down PGM rows directly. Historical fused PGM exports may be vertically inverted; retain them as provenance, not navigation maps. The historical registration metrics are not recomputed by this fix.
