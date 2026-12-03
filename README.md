@@ -10,7 +10,9 @@
 
 ## Current status
 
-**December 2 resolution evaluation:** All six offline SLAM reconstructions and nine corrected map-level Multi-SLAM comparisons have completed on the local workstation. Initial visual validation confirmed removal of the A720 rasterization artifact and improved B720 alignment. [Detailed experimental results and limitations](docs/dec02_resolution_experiments.md).
+**Latest physical recording: December 2 Run 05.** All six reconstructions and nine comparisons are archived in [the December 2 experiment](experiments/dec02_resolution/README.md). The November 26 dataset results immediately below are a separate earlier experiment, not the December 2 Run 05 results.
+
+**November 26 dataset — resolution evaluation completed December 2:** All six offline SLAM reconstructions and nine corrected map-level Multi-SLAM comparisons have completed on the local workstation. Initial visual validation confirmed removal of the A720 rasterization artifact and improved B720 alignment. [Detailed experimental results and limitations](docs/dec02_resolution_experiments.md).
 
 | Leader / follower samples | Observed union coverage | Additional follower area |
 |---|---:|---:|
@@ -18,10 +20,10 @@
 |1440 / 720|50.5974%|1.5075 m²|
 |1440 / 360|49.6861%|0.5350 m²|
 
-These comparisons use a common 106.72 m² data-derived rectangle, not surveyed laboratory area. With the leader fixed at full resolution, a 75% follower sample reduction retained approximately 96.2% of baseline observed-union coverage. This is not an RF throughput or map accuracy measurement. Newly generated local scripts, maps and figures are pending synchronization.
+These comparisons use a common 106.72 m² data-derived rectangle, not surveyed laboratory area. With the leader fixed at full resolution, a 75% follower sample reduction retained approximately 96.2% of baseline observed-union coverage. This is not an RF throughput or map accuracy measurement. Scripts, maps, CSV results and figures are archived in [November 26 resolution experiments](experiments/nov26_resolution/).
 
 
-The **November 26, 2026 experiment is the final planned physical data-collection session** for the present study. Two WheelTec robots operated **independent ROS 2 Humble / SLAM Toolbox pipelines** and were manually teleoperated through overlapping lab areas. Individual LiDAR recordings, a combined ROS 2 bag, separate occupancy maps, offline fusion outputs, and before/after live-fusion maps are archived in this repository.
+The **November 26, 2026 experiment** is the earlier recording; a second analyzed recording was collected December 2. Two WheelTec robots operated **independent ROS 2 Humble / SLAM Toolbox pipelines** and were manually teleoperated through overlapping lab areas. Individual LiDAR recordings, a combined ROS 2 bag, separate occupancy maps, offline fusion outputs, and before/after live-fusion maps are archived in this repository.
 
 **Implemented and observed:** independent SLAM, cross-robot ROS 2 LiDAR/map topic access over the lab Wi-Fi, offline occupancy-grid registration/fusion, and a live fused-map **preview** that updated following a controlled Robot A turn.
 
@@ -103,13 +105,13 @@ Read [the experiment guide](docs/nov26_experiment.md) for complete source-data d
 
 See [December 2 resolution experiment status](docs/dec02_resolution_experiments.md) for the six completed reconstructions, corrected nine-combination results, and outstanding validation. The intended USRP B210 architecture transmits adapted follower scans to the leader; the demonstrated map-level fusion is an intermediate prototype, not verified end-to-end RF scan integration.
 
-1. Synchronize the completed December 2 scripts, maps, CSV results and figures; preserve the archived pre-correction outputs separately.
+1. Both offline experiment sets are synchronized; preserve archived pre-correction outputs separately. Prepare the December 2 follower scan dataset for the RF team.
 2. Develop and test recorded-data leader-side incremental map accumulation. Controlled split-area exploration and actual RF-received LiDAR integration remain outstanding. The trajectory analysis indicates substantial overlap and partially distinct paths, not a controlled split-area experiment.
 3. Evaluate the B→A map transform against an **independent reference, if available**; otherwise explicitly report that ground-truth accuracy is unavailable.
 4. Explain disconnected TF trees, fixed alignment, input freshness and synchronization limitations, and why the fused map is not navigation-ready.
 5. Include methodology, figures, measurements, limitations and appropriately bounded conclusions in the planned five-page conference paper due **December 6, 2026**.
 
-**No additional physical mapping or recording session is currently planned.** RF B210 communication work is separately handled by Noman and Gaurav.
+**No additional physical mapping or recording session is required for the completed offline comparisons.** RF B210 communication work is separately handled by Noman and Gaurav.
 
 ## Provenance and historical records
 
@@ -117,7 +119,7 @@ The November 26 raw datasets and maps were merged through **PR #2**; the offline
 
 **Repository:** https://github.com/benjaminventurazaldana/rosbot-dual-slam
 
-## December 2, 2026 - Reduced-Overlap Experiment
+## December 2, 2026 - Separate-Entrance Experiment
 
 A second cooperative mapping experiment was conducted with
 the robots starting at separate laboratory entrances,
@@ -138,7 +140,7 @@ approximately 4.3434 meters apart.
 - Full-resolution combined observed coverage: 58.89%.
 - Additional area contributed by Robot B: 7.92 m2.
 - November 26 additional area from Robot B: 2.63 m2.
-- Approximately threefold increase in unique follower coverage.
+- Approximately threefold increase in unique follower observed area in these two runs; this is not a controlled causal comparison.
 - A 75% reduction in follower LiDAR samples retained
   92.84% of baseline combined observed coverage.
 
