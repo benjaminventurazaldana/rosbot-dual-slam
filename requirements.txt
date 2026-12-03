@@ -1,0 +1,6 @@
+# Offline analysis only; ROS 2 Humble packages are installed separately.
+numpy
+scipy
+opencv-python-headless
+PyYAML
+matplotlib
