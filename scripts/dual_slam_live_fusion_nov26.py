@@ -30,6 +30,7 @@ Does not modify SLAM nodes or publish TF.
 """
 
 import math
+import time
 
 import numpy as np
 import rclpy
@@ -63,6 +64,10 @@ class LiveFusion(Node):
 
         self.map_a = None
         self.map_b = None
+        self.received_a = None
+        self.received_b = None
+        self.declare_parameter("max_input_age_s", 15.0)
+        self.declare_parameter("max_header_skew_s", 10.0)
 
         self.declare_parameter("alignment_angle", ALIGNMENT_ANGLE)
         self.declare_parameter("alignment_tx", ALIGNMENT_TX)
@@ -104,9 +109,11 @@ class LiveFusion(Node):
 
     def callback_a(self, msg):
         self.map_a = msg
+        self.received_a = time.monotonic()
 
     def callback_b(self, msg):
         self.map_b = msg
+        self.received_b = time.monotonic()
 
     def rasterize(self, msg, angle=0.0, tx=0.0, ty=0.0):
 
@@ -202,6 +209,22 @@ class LiveFusion(Node):
             self.get_logger().info(
                 "Waiting for both occupancy grids..."
             )
+            return
+
+        age_limit = self.get_parameter("max_input_age_s").value
+        skew_limit = self.get_parameter("max_header_skew_s").value
+        now = time.monotonic()
+        if age_limit <= 0 or skew_limit < 0:
+            self.get_logger().warning("Invalid freshness parameters; withholding preview")
+            return
+        if max(now - self.received_a, now - self.received_b) > age_limit:
+            self.get_logger().warning("Stale source map; withholding preview")
+            return
+        def stamp_seconds(msg):
+            return msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        stamp_a, stamp_b = stamp_seconds(self.map_a), stamp_seconds(self.map_b)
+        if min(stamp_a, stamp_b) <= 0 or abs(stamp_a - stamp_b) > skew_limit:
+            self.get_logger().warning("Missing or mismatched source timestamps; withholding preview")
             return
 
         angle = self.get_parameter(
