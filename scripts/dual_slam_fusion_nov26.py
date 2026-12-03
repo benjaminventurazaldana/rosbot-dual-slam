@@ -386,13 +386,11 @@ def save_ros_map(grid):
     image[grid == 0] = 254
     image[grid == 100] = 0
 
-    image = np.flipud(image)
-
     if not cv2.imwrite(path + ".pgm", image):
         raise RuntimeError("Failed to save PGM")
 
     metadata = {
-        "image": PREFIX + "_fused_map.pgm",
+        "image": os.path.basename(path) + ".pgm",
         "mode": "trinary",
         "resolution": SCALE,
         "origin": [
