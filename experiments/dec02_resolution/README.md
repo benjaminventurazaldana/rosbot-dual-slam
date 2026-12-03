@@ -2,7 +2,7 @@
 
 ## Objective
 
-Evaluate cooperative mapping with reduced overlap between
+Evaluate cooperative mapping with separate starting entrances and intended reduced overlap between
 two robots and investigate the effect of LiDAR angular
 resolution on individual and combined observed coverage.
 
@@ -13,6 +13,7 @@ resolution on individual and combined observed coverage.
 - Both robots initially faced into the laboratory.
 - Each entrance was 46 inches wide.
 - Separating wall: 125 inches.
+- From the hallway facing into the room, A is on the right and B is on the left (positive ROS Y relative to A).
 - Estimated center-to-center separation: 4.3434 m.
 - Initial B-to-A translation: (0, +4.3434) m.
 - Initial relative heading: 0 degrees.
@@ -66,6 +67,8 @@ while preserving scan counts and odometry.
 
 ## Registration
 
+The transforms below use the existing empirical pixel-affine convention, not surveyed poses. Registration diagnostics use a neighborhood tolerance; exact occupancy conflicts in the CSV use overlapping known cells as denominator.
+
 All maps were registered into the Robot A baseline frame.
 
 | Moving map | Reference | Rotation | X (m) | Y (m) |
@@ -92,7 +95,7 @@ maps before alignment.
 
 ## Multi-SLAM Results
 
-The fixed evaluation rectangle contains 34,402 cells,
+The fixed data-derived evaluation rectangle (not surveyed floor area) contains 34,402 cells,
 representing 86.005 square meters.
 
 | A samples | B samples | A coverage | B coverage | Combined | Fused |
@@ -146,10 +149,7 @@ Using Python with NumPy, OpenCV, SciPy, PyYAML and Matplotlib:
     python experiments/dec02_resolution/scripts/analyze_multi_slam_corrected.py
     python experiments/dec02_resolution/scripts/generate_paper_figures.py
 
-The coverage analysis uses the recorded registration
-transformations. If registration is repeated and produces
-different transformations, review and update the analysis
-script before generating new results.
+The coverage analysis reads the recorded registration JSON. Repeating registration may change that JSON and hence subsequent results; preserve the archived results before rerunning. The reconstruction runner skips existing complete map pairs; use a separate checkout with maps and generated bags moved aside to reconstruct from scratch. Retrieve the source database with `git lfs pull` first.
 
 Generated replay databases are excluded from Git because
 they can be reconstructed from the original recording.
@@ -164,6 +164,9 @@ they can be reconstructed from the original recording.
 - The runs also differ in duration and exploration paths.
 - RF transmission times remain pending.
 - Actual RF-received LiDAR integration is not yet demonstrated.
+- A single selected run per recording is not a statistical repeatability test.
+- Nearest-neighbor warping changes B observed counts by 8, 9 and 7 cells respectively.
+- The saved original-map fusion preview uses a different transform (4.5 degrees, -0.15 m, +4.3434 m) and cleanup policy from the nine reconstructed-map comparisons. Its historical PGM export has an orientation/path defect; do not use it for navigation. The corrected export function produces a new map when explicitly run.
 
 ## Results
 
