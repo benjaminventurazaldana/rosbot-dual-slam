@@ -30,7 +30,11 @@ for robot, samples in EXPERIMENTS:
     experiment_name = f"{robot}_{samples}"
     output_map = MAPS / f"{experiment_name}_final"
 
-    if output_map.with_suffix(".pgm").exists():
+    pgm_exists = output_map.with_suffix(".pgm").is_file()
+    yaml_exists = output_map.with_suffix(".yaml").is_file()
+    if pgm_exists != yaml_exists:
+        raise RuntimeError(f"Incomplete map pair: {output_map}; move it aside before retrying")
+    if pgm_exists and yaml_exists:
         print(f"SKIPPING {experiment_name}: map already exists", flush=True)
         continue
 
@@ -85,6 +89,9 @@ for robot, samples in EXPERIMENTS:
                 raise RuntimeError(
                     f"Playback failed: {playback.returncode}"
                 )
+
+            if slam.poll() is not None:
+                raise RuntimeError(f"SLAM exited during playback: {experiment_name}")
 
             print(f"PLAYBACK FINISHED: {experiment_name}", flush=True)
 
