@@ -1,6 +1,7 @@
 from pathlib import Path
 import importlib.util
 import itertools
+import json
 import csv
 import cv2
 import numpy as np
@@ -24,15 +25,25 @@ def matrix(angle, tx, ty):
 
 identity = np.eye(3)
 
-baseline = matrix(5.5, -0.20, 4.2934)
+registration = json.loads(
+    (ROOT / "results/registration/registration_transforms.json").read_text(
+        encoding="utf-8"
+    )
+)
+
+def registered_matrix(name):
+    result = registration[name]
+    return matrix(result["angle"], result["tx"], result["ty"])
+
+baseline = registered_matrix("B1440_to_A1440")
 
 transforms = {
     ("a", 1440): identity,
-    ("a", 720): identity,
-    ("a", 360): matrix(0.5, 0, 0),
+    ("a", 720): registered_matrix("A720_to_A1440"),
+    ("a", 360): registered_matrix("A360_to_A1440"),
     ("b", 1440): baseline,
-    ("b", 720): baseline @ identity,
-    ("b", 360): baseline @ identity,
+    ("b", 720): baseline @ registered_matrix("B720_to_B1440"),
+    ("b", 360): baseline @ registered_matrix("B360_to_B1440"),
 }
 
 maps = {}
