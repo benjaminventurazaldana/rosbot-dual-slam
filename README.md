@@ -151,6 +151,10 @@ and end-to-end RF integration remain pending.
 
 ### December 2 Resources
 
+- [RF data handoff for Noman and Gaurav](docs/rf_data_handoff.md)
+- [Dataset inventory and checksums](docs/dataset_inventory.md)
+- [Reproduction and validation guide](docs/reproduction.md)
+
 - [Experiment documentation](experiments/dec02_resolution/README.md)
 - [Original dataset](datasets/dec02/)
 - [Reconstructed maps](experiments/dec02_resolution/maps/)
@@ -159,4 +163,4 @@ and end-to-end RF integration remain pending.
 - [Research figures](experiments/dec02_resolution/results/paper_figures/)
 - [Experiment scripts](experiments/dec02_resolution/scripts/)
 
-The November 26 experiments remain preserved for comparison.
+The November 26 experiments remain preserved for comparison. Historical offline exporters had a vertical orientation defect; current offline code corrects it without rewriting archived binary results.
