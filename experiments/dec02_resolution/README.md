@@ -172,5 +172,9 @@ they can be reconstructed from the original recording.
 
 - results/coverage_corrected: CSV and aligned coverage maps.
 - results/registration: Registration transformations.
-- results/paper_figures: Five figures in PNG and PDF formats.
+- results/paper_figures: Six figures in PNG and PDF formats, including the individual coverage comparison.
 - maps: Six reconstructed occupancy maps and YAML metadata.
+
+## Offline validation audit
+
+The December 4 audit reproduced all 24 exported images with zero mismatched pixels and decoded 16,701 raw and normalized LiDAR messages without deserialization errors. Baseline scan and odometry payloads matched the original recording; reduced scan range arrays, header timestamps and frame IDs matched expected decimation. See [execution reports](results/verification/) and [validation instructions](../../docs/reproduction.md#december-2-offline-audit). These checks do not independently rerun SLAM, optimize registration, verify all reduced scan metadata or TF payloads, or establish RF or ground-truth accuracy. Each Robot B replay log reports a dropped scan at the same startup timestamp; all six map exports succeeded.

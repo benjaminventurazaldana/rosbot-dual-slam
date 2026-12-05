@@ -1,4 +1,4 @@
-﻿import sqlite3
+import sqlite3
 import numpy as np
 from pathlib import Path
 from rosbags.typesys import Stores, get_typestore

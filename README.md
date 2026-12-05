@@ -4,7 +4,7 @@
 
 **Research title:** Cooperative Multi-Robot Mapping: A Dual-SLAM Approach via Wireless Edge Computing
 
-**Last updated:** December 2, 2026
+**Last updated:** December 4, 2026
 
 **December 2, 2026 correction:** The current offline registration results below incorporate the corrected unknown-cell classification. Earlier committed images and diagnostics remain historical; see [December 2 research progress](docs/dec02_resolution_experiments.md).
 
@@ -45,7 +45,7 @@ The **November 26, 2026 experiment** is the earlier recording; a second analyzed
 | Dated experimental observations | [lab_notes.md](lab_notes.md) |
 | Earlier test history and old README | [Historical README archive](docs/historical_readme_pre_cleanup.md) |
 
-**Data handoff for Noman:** The Robot B bag is `datasets/nov26/robot_b_lidar_20261126/`; raw LiDAR topic **`/robot_b/scan`**, normalized LiDAR topic **`/robot_b/scan_fixed`**. The combined bag also includes Robot B scan topics. Git LFS is required to retrieve the full `.db3` data (`git lfs pull`).
+**Historical November 26 data handoff:** The Robot B bag is `datasets/nov26/robot_b_lidar_20261126/`; raw LiDAR topic **`/robot_b/scan`**, normalized LiDAR topic **`/robot_b/scan_fixed`**. The combined bag also includes Robot B scan topics. Git LFS is required to retrieve the full `.db3` data (`git lfs pull`).
 
 The combined recording lasted approximately **12 minutes 12 seconds**, with **81,152 messages across 12 topics**, approximately **459.6 MiB**. Exported Robot A and B grids measure **208 × 161** and **206 × 171** cells respectively, both **0.05 m/cell**.
 
@@ -103,9 +103,9 @@ Read [the experiment guide](docs/nov26_experiment.md) for complete source-data d
 
 ## Remaining offline research and publication tasks
 
-See [December 2 resolution experiment status](docs/dec02_resolution_experiments.md) for the six completed reconstructions, corrected nine-combination results, and outstanding validation. The intended USRP B210 architecture transmits adapted follower scans to the leader; the demonstrated map-level fusion is an intermediate prototype, not verified end-to-end RF scan integration.
+See [November 26 resolution analysis completed December 2](docs/dec02_resolution_experiments.md) for the six completed reconstructions, corrected nine-combination results, and outstanding validation. The intended USRP B210 architecture transmits adapted follower scans to the leader; the demonstrated map-level fusion is an intermediate prototype, not verified end-to-end RF scan integration.
 
-1. Both offline experiment sets are synchronized; preserve archived pre-correction outputs separately. Prepare the December 2 follower scan dataset for the RF team.
+1. Both offline experiment sets are synchronized; preserve archived pre-correction outputs separately. Use the December 2 follower scan dataset for the RF team; see the RF handoff guide.
 2. Develop and test recorded-data leader-side incremental map accumulation. Controlled split-area exploration and actual RF-received LiDAR integration remain outstanding. The trajectory analysis indicates substantial overlap and partially distinct paths, not a controlled split-area experiment.
 3. Evaluate the B→A map transform against an **independent reference, if available**; otherwise explicitly report that ground-truth accuracy is unavailable.
 4. Explain disconnected TF trees, fixed alignment, input freshness and synchronization limitations, and why the fused map is not navigation-ready.
@@ -132,7 +132,7 @@ approximately 4.3434 meters apart.
   and 360 LiDAR samples per revolution.
 - Five map registration transformations.
 - Nine Multi-SLAM angular-resolution comparisons.
-- Five updated research figures.
+- Six research figures, including the individual coverage comparison.
 - Reproducible processing and analysis scripts.
 
 ### Key Findings
@@ -150,6 +150,8 @@ absolute mapping accuracy. RF transmission measurements
 and end-to-end RF integration remain pending.
 
 ### December 2 Resources
+
+- [Offline validation reports](experiments/dec02_resolution/results/verification/) — 16,701 LiDAR messages decoded without errors; six aligned maps, nine fused maps and nine coverage images reproduced exactly using archived transforms. This does not independently reproduce SLAM or validate physical registration accuracy.
 
 - [RF data handoff for Noman and Gaurav](docs/rf_data_handoff.md)
 - [Dataset inventory and checksums](docs/dataset_inventory.md)

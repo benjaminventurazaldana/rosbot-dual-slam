@@ -1,4 +1,4 @@
-﻿import sqlite3
+import sqlite3
 import numpy as np
 from pathlib import Path
 from collections import Counter
@@ -117,3 +117,5 @@ print(f"Total decoded LiDAR scans: {total_decoded:,}")
 print(f"Total failed scans: {total_failed:,}")
 
 connection.close()
+
+raise SystemExit(0 if total_failed == 0 and total_decoded == 16701 else 1)

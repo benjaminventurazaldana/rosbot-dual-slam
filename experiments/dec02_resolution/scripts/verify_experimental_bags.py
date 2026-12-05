@@ -1,4 +1,4 @@
-﻿import sqlite3
+import sqlite3
 import hashlib
 import numpy as np
 from pathlib import Path
@@ -97,7 +97,7 @@ for robot in ["robot_a", "robot_b"]:
         print(f"Baseline scan payloads identical: {scans_match}")
         print(f"Baseline odometry identical: {odometry_matches}")
 
-        all_passed &= scans_match and odometry_matches
+        all_passed &= scans_match and odometry_matches and bool(original_scans) and bool(original_odometry)
 
         decoded_baseline = [
             decode_scan(data)
@@ -165,3 +165,5 @@ original.close()
 print("\n" + "=" * 65)
 print("FINAL DATA LINEAGE VERIFICATION")
 print("PASS" if all_passed else "FAIL")
+
+raise SystemExit(0 if all_passed else 1)

@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
 import itertools
 import math
@@ -259,3 +259,5 @@ else:
     print("FAIL: DIFFERENCES REQUIRE INVESTIGATION")
 
 print("No experimental files modified.")
+
+raise SystemExit(0 if len(verification_results) == 24 and all(verification_results) else 1)

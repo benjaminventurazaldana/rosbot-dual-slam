@@ -28,3 +28,17 @@ Run python -m unittest discover -s tests -v with offline dependencies installed.
 | Union retained at A1440/B360 (%) | 96.20 | 92.84 |
 
 The two runs have different paths, durations and rectangles. Greater complementary coverage is an observed difference, not a causal or statistically replicated result. Neither coverage nor sample count establishes mapping accuracy or actual RF savings.
+
+## December 2 offline audit
+
+From the repository root, install `requirements.txt` in an offline Python environment. Retrieve the original recording with Git LFS and reconstruct the six local replay bags if absent, using the Run 05 instructions. Do not overwrite archived maps or transforms.
+
+```sh
+python experiments/dec02_resolution/scripts/verify_experimental_bags.py
+python experiments/dec02_resolution/scripts/verify_lidar_decoding.py
+python experiments/dec02_resolution/scripts/verify_lidar_statistics.py
+python experiments/dec02_resolution/scripts/verify_offline_reconstruction.py
+python experiments/dec02_resolution/scripts/verify_original_occupancy_maps.py
+```
+
+The [archived execution reports](../experiments/dec02_resolution/results/verification/) record the December 4 validation. Expected results: 16,701 decoded LiDAR messages, zero decoding failures, matching baseline payloads and reduced range arrays/header timestamps/frame IDs, and 24 identical exported images. The original-map script is an inspection, not an automated ground-truth test. The audit uses saved SLAM maps and registration transforms; it does not independently rerun SLAM, optimize registration, verify every TF or reduced scan metadata field, or validate RF transmission. Raw and normalized messages are not independent observations.
